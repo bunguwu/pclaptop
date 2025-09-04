@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2 class="mb-4">👤 Thông tin người dùng</h2>
+
+        <!-- Form cập nhật thông tin -->
+        <form action="/user/update" method="POST" class="mb-5">
+            <div class="form-group mb-3">
+                <label for="fullName">Họ và tên</label>
+                <input type="text" id="fullName" name="fullName" class="form-control" value="{{user.fullName}}"
+                    required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="phone">Số điện thoại</label>
+                <input type="text" id="phone" name="phone" class="form-control" value="{{user.phone}}" required>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="address">Địa chỉ</label>
+                <input type="text" id="address" name="address" class="form-control" value="{{user.address}}" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+        </form>
+
+        <!-- Giỏ hàng -->
+        <h2 class="mb-3">🛒 Giỏ hàng</h2>
+        <ul class="list-group mb-4">
+            {{#if cart.length}}
+            {{#each cart}}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{this.name}} (x{{this.quantity}})</span>
+                <span>{{this.price}}₫</span>
+            </li>
+            {{/each}}
+            {{else}}
+            <li class="list-group-item">Giỏ hàng trống</li>
+            {{/if}}
+        </ul>
+
+        <!-- Checkout -->
+        <a href="/checkout" class="btn btn-success">Thanh toán</a>
+    </div>
+
+</body>
+
+</html>

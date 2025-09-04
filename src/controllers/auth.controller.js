@@ -1,0 +1,58 @@
+const userModel = require('../models/user.model')
+const bcrypt = require('bcrypt')
+// Đăng ký
+exports.register = async (req, res) => {
+  try {
+    const { username, password, confirmPassword } = req.body;
+
+    if (password !== confirmPassword) {
+      return res.status(400).send("Mật khẩu không khớp");
+    }
+
+    const existingUser = await userModel.findOne({ username });
+    if (existingUser) {
+      return res.status(409).send("Tên tài khoản đã tồn tại");
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const newUser = await userModel.create({
+      username,
+      password: hashedPassword
+    });
+
+    req.session.userId = newUser._id; // lưu userId vào session
+    res.redirect('/todo'); // chuyển hướng đến trang todo
+  } catch (err) {
+    res.status(500).send("Lỗi server khi đăng ký");
+  }
+};
+
+// Đăng nhập
+exports.login = async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    const user = await userModel.findOne({ username });
+    if (!user) {
+      return res.status(401).send("Sai tên tài khoản hoặc mật khẩu");
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(401).send("Sai tên tài khoản hoặc mật khẩu");
+    }
+
+    req.session.userId = user._id; // lưu userId vào session
+    res.redirect('/todo');
+  } catch (err) {
+    res.status(500).send("Lỗi server khi đăng nhập");
+  }
+};
+
+// Đăng xuất
+exports.logout = (req, res) => {
+  req.session.destroy(() => {
+    res.redirect('/auth/login');
+  });
+};
