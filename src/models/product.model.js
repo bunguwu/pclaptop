@@ -5,3 +5,4 @@ const productSchema = new Schema({
 })
 
 const productModel = model("product", productSchema)
+

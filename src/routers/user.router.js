@@ -30,8 +30,8 @@ router.get('/store' , (req, res) => {
 router.get('/about', (req, res) => {
     res.render('about')
 })
-router.get('/contact', (req, res) => {
-   res.render('contact')
+router.get('/repair', (req, res) => {
+   res.render('repair')
 })
 router.get('/user', (req, res) => {
    res.render('user')
@@ -43,6 +43,10 @@ router.get('/login', (req, res) => {
 router.get('/register', (req, res) => {
   res.render('register')
 })
+
+router.get("/", (req, res) => {
+  res.render("index", { title: "Trang chủ" }); // home.hbs
+});
 
 
 // req.session.user

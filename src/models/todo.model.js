@@ -17,3 +17,4 @@ const todoSchema = new Schema({
 // mongoose.connect('mongodb://localhost:27017/user_data');
 
 module.exports = mongoose.model(DOCUMENT_NAME, todoSchema, COLLECTION_NAME);
+

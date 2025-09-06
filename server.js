@@ -1,6 +1,6 @@
 // thư viện
 const express = require('express')
-const {engine} = require('express-handlebars')
+const { engine } = require('express-handlebars')
 const session = require('express-session')
 const connectDatabase = require('./src/models/init.database')
 
@@ -10,36 +10,34 @@ const userRouter = require('./src/routers/user.router')
 const authRouter = require('./src/routers/auth.router')
 const todoRouter = require('./src/routers/todo.router')
 
+// tạo ứng dụng express
 const app = express()
 
-app.use(session({
-    secret: 'XBI1E#BRb&lBKVr&qQbZ5bS46CM0JXEtuRNAhRCOspxZdmN@SEmFlrhNk*4h3kJ2',
+// Middlewares xử lý body
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Session (chỉ khai báo 1 lần)
+app.use(
+  session({
+    secret: "super-secret-key", // 🔑 bạn chỉ cần 1 secret là đủ
     resave: false,
-    saveUninitialized: false
-}))
-// tạo ứng dụng express
-app.use(express.json())
-// tạo ứng dụng express
-app.use(express.urlencoded())
+    saveUninitialized: false,
+    cookie: { secure: false }, // ⚠️ để false khi chạy localhost
+  })
+);
 // cài đặt engine HTML
 app.engine('hbs', engine({
   extname: 'hbs',
   defaultLayout: 'main',   // layout mặc định
   layoutsDir: './src/views/layouts' // thư mục chứa layout
 }));
+
 app.set('view engine', 'hbs');
 app.set('views', './src/views')
 
+//static file
 app.use(express.static('./public'))
-// Middlewares chung
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(session({
-  secret: 'super-secret-key',
-  resave: false,
-  saveUninitialized: false
-}));
-
 
 // Cấu hình i18n
 i18n.configure({
@@ -52,6 +50,12 @@ i18n.configure({
 
 app.use(i18n.init);
 
+// Middleware để gọi trực tiếp {{__ 'key'}} trong view
+app.use((req, res, next) => {
+  res.locals.__ = res.__;
+  next();
+});
+
 app.use("/", userRouter)
 app.use('/todo', todoRouter)
 app.use("/auth", authRouter)
@@ -62,6 +66,6 @@ app.use("/auth", authRouter)
 connectDatabase()
 // arrow function: ngắn hơn
 app.listen(3000, () => {
-    console.log("Express application is running | port: 3000")   
+  console.log("Express application is running | port: 3000")
 })
 // chạy trên cổng 3000: 

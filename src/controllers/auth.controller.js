@@ -13,11 +13,16 @@ exports.register = async (req, res) => {
     if (existingUser) {
       return res.status(409).send("Tên tài khoản đã tồn tại");
     }
+    const existingEmail = await userModel.findOne({ email });
+    if (existingEmail) {
+      return res.status(409).send("Email đã được sử dụng");
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const newUser = await userModel.create({
       username,
+      email,
       password: hashedPassword
     });
 
@@ -33,16 +38,19 @@ exports.login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
+    // Tìm user theo username
     const user = await userModel.findOne({ username });
     if (!user) {
       return res.status(401).send("Sai tên tài khoản hoặc mật khẩu");
     }
 
+    // So sánh password
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(401).send("Sai tên tài khoản hoặc mật khẩu");
     }
 
+    // Lưu session
     req.session.userId = user._id; // lưu userId vào session
     res.redirect('/todo');
   } catch (err) {

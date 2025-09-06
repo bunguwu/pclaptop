@@ -4,7 +4,7 @@ const todoController = require('../controllers/todo.controller')
 const authMiddleware = require('../middlewares/auth.middleware')
 
 //router.get('/', todoController.findAllTodo); view -> router
-module.exports = router
+
 router.use(authMiddleware);
 /**
  * => Bất kỳ request nào vào / todo/* đều phải login trước
@@ -15,8 +15,8 @@ router.use(authMiddleware);
  * GET /todo
  * -> Hiển thị danh sách todos của user đang đăng nhập
  */
-router.get('/',  todoController.getAllTodos, async (req, res) => {
-    const userId = req.session.user._id
+router.get('/', todoController.getAllTodos, async (req, res) => {
+    const userId = req.session.userId
     // lấy tất cả todo đang có, và đưa và res
     const result = await todoController.findAllTodo(userId)
     res.render("todo", { todos: result })
@@ -75,3 +75,4 @@ router.delete('/delete/:id', authMiddleware, async (req, res) => {
         res.status(400).json({ message: "Delete failed" })
     }
 })*/
+module.exports = router;

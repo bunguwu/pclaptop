@@ -1,0 +1,94 @@
+<section class="repair py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-4">🔧 Yêu cầu sửa chữa</h2>
+        <p class="text-center text-muted mb-5">
+            Hãy điền thông tin bên dưới để chúng tôi hỗ trợ sửa chữa thiết bị của bạn nhanh chóng nhất.
+        </p>
+
+        <form id="repairForm">
+            <!-- Loại sửa chữa -->
+            <div class="mb-3">
+                <label for="repairType" class="form-label fw-bold">Chọn loại sửa chữa</label>
+                <select class="form-select" id="repairType" name="repairType" required>
+                    <option value="" disabled selected>-- Chọn loại --</option>
+                    <option value="hardware">Phần cứng</option>
+                    <option value="software">Phần mềm</option>
+                </select>
+            </div>
+
+            <!-- Mô tả vấn đề -->
+            <div class="mb-3">
+                <label for="issue" class="form-label fw-bold">Mô tả vấn đề gặp phải</label>
+                <textarea class="form-control" id="issue" name="issue" rows="4" placeholder="Nhập chi tiết vấn đề..."
+                    required></textarea>
+            </div>
+
+            <!-- Thông tin gửi hàng -->
+            <h5 class="fw-bold mt-4 mb-3">📦 Thông tin gửi hàng</h5>
+
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Họ và tên</label>
+                <input type="text" class="form-control" id="fullName" name="fullName" required>
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Số điện thoại</label>
+                <input type="text" class="form-control" id="phone" name="phone" required>
+            </div>
+            <div class="mb-3">
+                <label for="address" class="form-label">Địa chỉ</label>
+                <input type="text" class="form-control" id="address" name="address" required>
+            </div>
+            <div class="mb-3">
+                <label for="shipping" class="form-label">Phương thức gửi hàng</label>
+                <select class="form-select" id="shipping" name="shipping" required>
+                    <option value="" disabled selected>-- Chọn phương thức --</option>
+                    <option value="ghn">Giao Hàng Nhanh</option>
+                    <option value="ghtk">Giao Hàng Tiết Kiệm</option>
+                    <option value="vnpost">VNPost</option>
+                    <option value="self">Tự mang đến cửa hàng</option>
+                </select>
+            </div>
+
+            <!-- Nút gửi -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary px-5">Gửi yêu cầu</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    // Khi người dùng submit form
+    document.getElementById("repairForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // Thu thập dữ liệu từ form
+        const repairData = {
+            repairType: document.getElementById("repairType").value,
+            issue: document.getElementById("issue").value,
+            fullName: document.getElementById("fullName").value,
+            phone: document.getElementById("phone").value,
+            address: document.getElementById("address").value,
+            shipping: document.getElementById("shipping").value
+        };
+
+        // Gửi dữ liệu lên server qua API
+        try {
+            const res = await fetch("/repair", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(repairData)
+            });
+
+            const result = await res.json();
+            if (res.status === 201) {
+                alert("✅ Gửi yêu cầu sửa chữa thành công!");
+                document.getElementById("repairForm").reset();
+            } else {
+                alert("⚠️ Lỗi: " + result.message);
+            }
+        } catch (err) {
+            alert("❌ Lỗi kết nối server!");
+        }
+    });
+</script>

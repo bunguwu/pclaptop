@@ -1,0 +1,56 @@
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/login.css" />
+  </head>
+
+  <body>
+    <div class="form-structor"></div>
+    <form action="/auth/register" method="post" class="login slide-up">
+      <div class="center">
+        <h2 class="form-title" id="login"><span>or</span>Register</h2>
+        <div class="form-holder">
+          <!-- username -->
+          <input
+            type="text"
+            name="username"
+            class="username"
+            placeholder="Tên đăng nhập"
+            required
+          />
+          <!-- email -->
+          <input
+            type="email"
+            name="email"
+            class="email"
+            placeholder="Email"
+            required
+          />
+          <!-- password -->
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Nhập mật khẩu"
+            required
+          />
+          <!-- confirm password -->
+          <input
+            type="password"
+            class="form-control"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Nhập lại mật khẩu"
+            required
+          />
+        </div>
+        <button type="submit" class="submit-btn">Register</button>
+      </div>
+    </form>
+  </body>
+
+</html>

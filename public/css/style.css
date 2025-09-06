@@ -432,12 +432,55 @@ textarea.input {
 /*----------------------------*\
 	Top header
 \*----------------------------*/
+.menu {
+  display: flex;
+  gap: 60px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  font-size: 20px;
+  color: #ffffff;
+  margin-top: 20px;
+  padding: 0;
+  font-weight: 500;
+  -webkit-transition: 0.2s color;
+  transition: 0.2s color;
+}
+
+.menu a:hover,
+.menu a:focus {
+  color: #D10024;
+  text-decoration: none;
+  outline: none;
+}
+
+
+.menu-header {
+  margin-left: 0px;
+  margin-right: 0px;
+  display: flex;
+  justify-content: space-between;
+
+}
 
 #top-header {
   padding-top: 10px;
   padding-bottom: 10px;
   background-color: #1E1F29;
 
+}
+
+.logo h1 {
+  color: #FFF;
+  font-weight: 700;
+  margin: 0;
+  width: 100px;
+}
+
+.logo img {
+  width: 100px;
 }
 
 .header-links li {
@@ -488,6 +531,7 @@ textarea.input {
 
 .header-search {
   padding: 15px 0px;
+  margin: 10px 400px;
 }
 
 .header-search form {
@@ -534,7 +578,6 @@ textarea.input {
 .header-ctn>div>a {
   display: block;
   position: relative;
-  width: 90px;
   text-align: center;
   color: #FFF;
 }
