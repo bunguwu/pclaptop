@@ -2256,6 +2256,7 @@ textarea.input {
 }
 
 .fa-user,
+.fa-envelope,
 .fa-lock {
   position: absolute;
   right: 20px;
@@ -2270,6 +2271,8 @@ textarea.input {
 }
 
 .username,
+.email,
+.confirmPassword,
 .password {
   width: 100%;
   padding: 12px 20px;
@@ -2286,7 +2289,7 @@ textarea.input {
 
 .submit-login {
   margin-top: 20px;
-  padding: 12px 40%;
+  padding: 12px 39%;
   border: none;
   border-radius: 30px;
   background: #D10024;

@@ -1,7 +1,7 @@
-const express = require('express')
-const router = express.Router()
-const todoController = require('../controllers/todo.controller')
-const authMiddleware = require('../middlewares/auth.middleware')
+const express = require("express");
+const router = express.Router();
+const todoController = require("../controllers/todo.controller");
+const authMiddleware = require("../middlewares/auth.middleware");
 
 //router.get('/', todoController.findAllTodo); view -> router
 
@@ -15,28 +15,26 @@ router.use(authMiddleware);
  * GET /todo
  * -> Hiển thị danh sách todos của user đang đăng nhập
  */
-router.get('/', todoController.getAllTodos, async (req, res) => {
-    const userId = req.session.userId
-    // lấy tất cả todo đang có, và đưa và res
-    const result = await todoController.findAllTodo(userId)
-    res.render("todo", { todos: result })
-})
-
+router.get("/", todoController.getAllTodos, async (req, res) => {
+  const userId = req.session.userId;
+  // lấy tất cả todo đang có, và đưa và res
+  const result = await todoController.findAllTodo(userId);
+  res.render("todo", { todos: result });
+});
 
 /**
  * POST /todo/create
  * -> Tạo todo mới cho user hiện tại
  */
-router.post('/create', todoController.createTodo);
+router.post("/create", todoController.createTodo);
 
 /**
  * POST /todo/delete/:id
  * -> Xóa todo theo id (chỉ xóa nếu thuộc user hiện tại)
  */
-router.post('/delete/:id', todoController.deleteTodo);
+router.post("/delete/:id", todoController.deleteTodo);
 
 module.exports = router;
-
 
 /*router.get('/', todoController.getTodos);
 // READ
@@ -75,4 +73,5 @@ router.delete('/delete/:id', authMiddleware, async (req, res) => {
         res.status(400).json({ message: "Delete failed" })
     }
 })*/
+
 module.exports = router;

@@ -1,9 +1,9 @@
-const userModel = require('../models/user.model')
-const bcrypt = require('bcrypt')
+const userModel = require("../models/user.model");
+const bcrypt = require("bcrypt");
 // Đăng ký
 exports.register = async (req, res) => {
   try {
-    const { username, password, confirmPassword } = req.body;
+    const { username, email, password, confirmPassword } = req.body;
 
     if (password !== confirmPassword) {
       return res.status(400).send("Mật khẩu không khớp");
@@ -13,6 +13,7 @@ exports.register = async (req, res) => {
     if (existingUser) {
       return res.status(409).send("Tên tài khoản đã tồn tại");
     }
+
     const existingEmail = await userModel.findOne({ email });
     if (existingEmail) {
       return res.status(409).send("Email đã được sử dụng");
@@ -23,12 +24,13 @@ exports.register = async (req, res) => {
     const newUser = await userModel.create({
       username,
       email,
-      password: hashedPassword
+      password: hashedPassword,
     });
 
-    req.session.userId = newUser._id; // lưu userId vào session
-    res.redirect('/todo'); // chuyển hướng đến trang todo
+    req.session.userId = newUser._id;
+    res.redirect("/todo"); // chuyển hướng đến trang todo
   } catch (err) {
+    console.error("Register error:", err);
     res.status(500).send("Lỗi server khi đăng ký");
   }
 };
@@ -51,9 +53,10 @@ exports.login = async (req, res) => {
     }
 
     // Lưu session
-    req.session.userId = user._id; // lưu userId vào session
-    res.redirect('/todo');
+    req.session.userId = user._id;
+    res.redirect("/todo");
   } catch (err) {
+    console.error("Login error:", err);
     res.status(500).send("Lỗi server khi đăng nhập");
   }
 };
@@ -61,6 +64,6 @@ exports.login = async (req, res) => {
 // Đăng xuất
 exports.logout = (req, res) => {
   req.session.destroy(() => {
-    res.redirect('/auth/login');
+    res.redirect("/auth/login");
   });
 };

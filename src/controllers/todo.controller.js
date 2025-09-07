@@ -4,9 +4,10 @@ const todoModel = require("../models/todo.model");
 exports.getAllTodos = async (req, res) => {
   try {
     const todos = await todoModel.find({ userId: req.session.userId });
-    res.render('todo', { todos });
+    res.render("todo", { todos });
   } catch (err) {
-    res.status(500).send('Lỗi server');
+    console.error("Get todos error:", err);
+    res.status(500).send("Lỗi server khi lấy todo");
   }
 };
 
@@ -17,21 +18,23 @@ exports.createTodo = async (req, res) => {
       title: req.body.title,
       userId: req.session.userId,
     });
-    res.redirect('/todo');
+    res.redirect("/todo");
   } catch (err) {
-    res.status(500).send('Lỗi khi tạo todo');
+    console.error("Create todo error:", err);
+    res.status(500).send("Lỗi khi tạo todo");
   }
 };
+
 // Xóa Todo
 exports.deleteTodo = async (req, res) => {
   try {
     await todoModel.findOneAndDelete({
       _id: req.params.id,
-      userId: req.session.userId, // chỉ xóa nếu thuộc về user này
+      userId: req.session.userId, // chỉ xóa nếu thuộc user này
     });
-    res.redirect('/todo');
+    res.redirect("/todo");
   } catch (err) {
-    res.status(500).send('Lỗi khi xóa todo');
+    console.error("Delete todo error:", err);
+    res.status(500).send("Lỗi khi xóa todo");
   }
 };
-

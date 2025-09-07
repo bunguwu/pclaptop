@@ -1,39 +1,41 @@
-<!DOCTYPE html>
 <html lang="en">
 
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Đăng Nhập</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
 
 </head>
 
 <body>
-	<div class="form-login">
-		<form action="/auth/login" method="post" class="login slide-up">
-			<h2 class="form-title" id="login">Log in</h2>
+  <div class="form-login">
+    <form action="/auth/login" method="post" class="login slide-up">
+      <h2 class="form-title" id="login">Đăng Nhập</h2>
 
-			<!-- username -->
-			<div class="input-box">
-				<input type="text" name="username" class="username" placeholder="Tên đăng nhập" required />
-				<i class="fa-solid fa-user"></i>
-			</div>
-			<div class="input-box">
-				<input type="password" name="password" class="password" placeholder="Mật khẩu" required />
-				<i class="fa-solid fa-lock"></i>
-			</div>
-			<div class="remember-forgot">
-				<label>
-					<input type="checkbox" name="remember" class="remember" />
-					Remember me
-				</label>
-				<a href="#" class="forgot-password">Forgot password?</a>
-			</div>
-			<button type="submit" class="submit-login">Log in</button>
+      <!-- username -->
+      <div class="input-box">
+        <input type="text" name="username" class="username" placeholder="Tên đăng nhập" required />
+        <i class="fa-solid fa-user"></i>
+      </div>
 
-		</form>
-	</div>
+      <!-- password -->
+      <div class="input-box">
+        <input type="password" name="password" class="password" placeholder="Mật khẩu" required />
+        <i class="fa-solid fa-lock"></i>
+      </div>
 
+      <!-- remember me -->
+      <div class="remember-forgot">
+        <label>
+          <input type="checkbox" name="remember" class="remember" />
+          Lưu thông tin đăng nhập
+        </label>
+        <a href="#" class="forgot-password">Quên mật khẩu?</a>
+      </div>
+
+      <button type="submit" class="submit-login">Đăng Nhập</button>
+    </form>
+  </div>
 </body>
 
 </html>
